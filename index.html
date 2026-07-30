@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberVerse Games - Sua Loja Gamer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+
+  <header>
+    <div class="logo">
+      <h1>CYBER<span>VERSE</span></h1>
+    </div>
+    
+    <div class="search-bar">
+      <input type="search" id="search-input" placeholder="Buscar jogos por título ou categoria..." aria-label="Buscar jogos no catálogo">
+      <button id="search-btn" class="btn-secondary" aria-label="Executar busca">Buscar</button>
+    </div>
+
+    <div class="header-actions">
+      <button id="theme-toggle-btn" class="btn-theme" aria-label="Alternar modo claro e escuro">
+        🌙 Modo Escuro
+      </button>
+
+      <button id="cart-btn" class="btn-primary" aria-label="Abrir Carrinho de compras">
+        🛒 Carrinho (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <main>
+      <section class="filter-section" aria-label="Filtros de categoria">
+        <button class="filter-btn active" data-category="all">Todos</button>
+        <button class="filter-btn" data-category="RPG">RPG</button>
+        <button class="filter-btn" data-category="Ação">Ação</button>
+        <button class="filter-btn" data-category="Sci-Fi">Sci-Fi</button>
+        <button class="filter-btn" data-category="Estratégia">Estratégia</button>
+        <button class="filter-btn" data-category="Aventura">Aventura</button>
+      </section>
+
+      <section id="catalog-section" aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading" class="section-title">Catálogo de Jogos</h2>
+        <div id="game-catalog" class="grid-container" role="region" aria-live="polite">
+          </div>
+      </section>
+    </main>
+
+    <aside class="sidebar">
+      <div class="card-sidebar" id="quiz-section">
+        <h3 class="sidebar-title">⚡ Quiz Gamer</h3>
+        <p id="quiz-question">Carregando pergunta...</p>
+        <div id="quiz-options" class="quiz-options"></div>
+        <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="card-sidebar" id="shipping-section">
+        <h3 class="sidebar-title">🚚 Calcular Frete</h3>
+        <div class="shipping-box">
+          <input type="text" id="cep-input" placeholder="Digite seu CEP" maxlength="8" aria-label="Digite o CEP para frete">
+          <button id="calc-shipping-btn" class="btn-secondary">Calcular</button>
+        </div>
+        <p id="shipping-result" class="shipping-result" aria-live="polite"></p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 CyberVerse Games - Todos os direitos reservados.</p>
+    <div class="social-links">
+      <a href="#" aria-label="Siga-nos no Discord">Discord</a>
+      <a href="#" aria-label="Siga-nos no Instagram">Instagram</a>
+      <a href="#" aria-label="Canal no YouTube">YouTube</a>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
