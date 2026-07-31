@@ -8,6 +8,24 @@
 </head>
 <body>
 
+  <div id="intro-overlay">
+    <div class="scanlines"></div>
+    <div class="ambient-glow"></div>
+
+    <div class="intro-content">
+      <div class="gamer-badge">⚡ CANAL GAMER ⚡</div>
+      
+      <h1 class="neon-title">BEM-VINDO</h1>
+      <h2 class="neon-subtitle">AO CYBERVERSE</h2>
+
+      <p class="intro-tagline">PRESSIONE ESPAÇO OU CLIQUE ABAIXO PARA COMEÇAR</p>
+      
+      <button id="skip-intro-btn" class="glow-button">
+        JOGAR AGORA
+      </button>
+    </div>
+  </div>
+
   <div vw class="enabled">
     <div vw-access-button class="active"></div>
     <div vw-plugin-wrapper>
@@ -23,7 +41,7 @@
     </div>
     
     <div class="search-bar">
-      <input type="search" id="search-input" placeholder="Buscar jogos por título ou categoria..." aria-label="Buscar jogos no catálogo">
+      <input type="search" id="search-input" placeholder="Buscar jogos no CheapShark..." aria-label="Buscar jogos no catálogo">
       <button id="search-btn" class="btn-secondary" aria-label="Executar busca">Buscar</button>
     </div>
 
@@ -40,39 +58,92 @@
 
   <div class="main-container">
     <main>
-      <section class="filter-section" aria-label="Filtros de categoria">
-        <button class="filter-btn active" data-category="all">Todos</button>
-        <button class="filter-btn" data-category="RPG">RPG</button>
-        <button class="filter-btn" data-category="Ação">Ação</button>
-        <button class="filter-btn" data-category="Sci-Fi">Sci-Fi</button>
-        <button class="filter-btn" data-category="Estratégia">Estratégia</button>
-        <button class="filter-btn" data-category="Aventura">Aventura</button>
+      <section class="filter-section" aria-label="Filtros de pesquisa rápida">
+        <button class="filter-btn active" data-term="batman">Batman</button>
+        <button class="filter-btn" data-term="star wars">Star Wars</button>
+        <button class="filter-btn" data-term="resident evil">Resident Evil</button>
+        <button class="filter-btn" data-term="witcher">The Witcher</button>
+        <button class="filter-btn" data-term="cyberpunk">Cyberpunk</button>
       </section>
 
       <section id="catalog-section" aria-labelledby="catalog-heading">
-        <h2 id="catalog-heading" class="section-title">Catálogo de Jogos</h2>
-        <div id="game-catalog" class="grid-container" role="region" aria-live="polite">
+        <div class="catalog-header">
+          <h2 id="catalog-heading" class="section-title">Catálogo de Jogos (CheapShark API)</h2>
+          
+          <div class="sort-container">
+            <label for="sort-select">Ordenar por:</label>
+            <select id="sort-select" class="sort-dropdown">
+              <option value="default">Padrão</option>
+              <option value="price-asc">Menor Preço</option>
+              <option value="price-desc">Maior Preço</option>
+              <option value="name-asc">Nome (A-Z)</option>
+            </select>
           </div>
+        </div>
+
+        <div id="game-catalog" class="grid-container" role="region" aria-live="polite">
+        </div>
+
+        <div class="load-more-container">
+          <button id="load-more-btn" class="btn-secondary hidden">Carregar Mais Jogos ⚡</button>
+        </div>
       </section>
     </main>
 
     <aside class="sidebar">
       <div class="card-sidebar" id="quiz-section">
-        <h3 class="sidebar-title">⚡ Quiz Gamer</h3>
+        <div class="quiz-header">
+          <h3 class="sidebar-title">⚡ Quiz Gamer</h3>
+          <span id="quiz-counter" class="quiz-counter">Q1</span>
+        </div>
         <p id="quiz-question">Carregando pergunta...</p>
         <div id="quiz-options" class="quiz-options"></div>
         <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+        <button id="next-quiz-btn" class="btn-secondary hidden" style="margin-top: 1rem; width: 100%;">Próxima Pergunta ➔</button>
+      </div>
+    </aside>
+  </div>
+
+  <div id="cart-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>🛒 Seu Carrinho</h2>
+        <button id="close-cart-btn" class="close-btn">&times;</button>
+      </div>
+      
+      <div id="cart-items-container" class="cart-items-list">
       </div>
 
-      <div class="card-sidebar" id="shipping-section">
-        <h3 class="sidebar-title">🚚 Calcular Frete</h3>
+      <div class="cart-coupon-section">
+        <h4 class="coupon-title">🎟️ Cupom de Desconto (Use: CYBER10)</h4>
+        <div class="coupon-box">
+          <input type="text" id="coupon-input" placeholder="Digite seu cupom" aria-label="Digite o cupom de desconto">
+          <button id="apply-coupon-btn" class="btn-secondary">Aplicar</button>
+        </div>
+        <p id="coupon-result" class="coupon-result" aria-live="polite"></p>
+      </div>
+
+      <div class="cart-shipping-section">
+        <h4 class="shipping-title">🚚 Calcular Frete</h4>
         <div class="shipping-box">
           <input type="text" id="cep-input" placeholder="Digite seu CEP" maxlength="8" aria-label="Digite o CEP para frete">
           <button id="calc-shipping-btn" class="btn-secondary">Calcular</button>
         </div>
         <p id="shipping-result" class="shipping-result" aria-live="polite"></p>
       </div>
-    </aside>
+
+      <div class="modal-footer">
+        <div class="cart-summary-line hidden" id="discount-row">
+          <span>Desconto (10%):</span>
+          <span id="cart-discount-price">-R$ 0,00</span>
+        </div>
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cart-total-price">R$ 0,00</span>
+        </div>
+        <button id="checkout-btn" class="btn-primary btn-checkout">Finalizar Compra</button>
+      </div>
+    </div>
   </div>
 
   <footer>
